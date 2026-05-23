@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JVIBE 감성 롤링페이퍼</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="웹사이트 방문객들이 마음을 담은 따뜻한 메시지를 남기고, 칠판 위에 붙여진 입체적인 포스트잇처럼 자유롭게 나누는 감성 롤링페이퍼입니다.">
+    <meta property="og:title" content="JVIBE 감성 롤링페이퍼 Board">
+    <meta property="og:description" content="서로에게 전하는 따뜻한 메시지를 모아보고 펼쳐보는 아름다운 공간">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gamja+Flower&family=Inter:wght@300;400;600;700&family=Yeon+Sung&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.320.0/dist/umd/lucide.min.js" defer></script>
+    
+    <link rel="stylesheet" href="style.css?v=20260523_2240">
+</head>
+<body>
+    <!-- 배경 장식용 흐릿한 원들 (빛나는 글래스모피즘 연출) -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <div class="app-container">
+        <!-- 1. 헤더 영역 -->
+        <header class="app-header">
+            <div class="header-logo">
+                <button type="button" id="btn-logo-splash" class="logo-btn" title="서비스 정보 보기" aria-label="서비스 정보 보기">
+                    <i data-lucide="mail-open" class="logo-icon"></i>
+                </button>
+                <h1 class="logo-title">JVIBE <span>RPAPER</span></h1>
+            </div>
+            
+            <!-- 클릭 한번으로 전환되는 감성 테마 가로 스위처 -->
+            <div class="theme-select-container">
+                <div class="theme-horizontal-bar">
+                    <button type="button" class="theme-opt-btn active" data-theme="park"><i data-lucide="trees"></i> 공원</button>
+                    <button type="button" class="theme-opt-btn" data-theme="ocean"><i data-lucide="waves"></i> 바다</button>
+                    <button type="button" class="theme-opt-btn" data-theme="desert"><i data-lucide="sun"></i> 사막</button>
+                    <button type="button" class="theme-opt-btn" data-theme="forest"><i data-lucide="tree-pine"></i> 숲</button>
+                    <button type="button" class="theme-opt-btn" data-theme="space"><i data-lucide="rocket"></i> 우주</button>
+                    <button type="button" class="theme-opt-btn" data-theme="city"><i data-lucide="building-2"></i> 도시</button>
+                </div>
+            </div>
+            
+            <nav class="header-nav">
+                <button id="btn-board-view" class="nav-btn active" title="칠판에 붙은 포스트잇 보기">
+                    <i data-lucide="layout-grid"></i> 모아보기
+                </button>
+                <button id="btn-slide-view" class="nav-btn" title="슬라이드로 하나씩 크게 감상하기">
+                    <i data-lucide="images"></i> 펼쳐보기
+                </button>
+                <button id="btn-write-message" class="nav-btn write-btn" title="따뜻한 메시지 남기기">
+                    <i data-lucide="pen-tool"></i> 메시지 남기기
+                </button>
+            </nav>
+        </header>
+
+        <!-- 2. 메인 콘텐츠 영역 -->
+        <main class="app-main">
+            <!-- 2-1. 모아보기 (드래그앤드롭 보드) -->
+            <section id="section-board" class="view-section active">
+                <div class="board-instruction">
+                    <p><i data-lucide="pointer"></i> 메모를 마우스나 손가락으로 드래그하여 자유롭게 배치해 보세요!</p>
+                </div>
+                <div id="paper-board" class="paper-board">
+                    <!-- 포스트잇 카드들이 동적으로 이곳에 렌더링됩니다 -->
+                    <div id="loading-spinner" class="loading-container">
+                        <div class="spinner"></div>
+                        <p>따뜻한 이야기들을 불러오는 중...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-slider" class="view-section">
+                <div class="slider-container">
+                    <div class="slider-wrapper">
+                        <div id="slider-track" class="slider-track">
+                            <!-- 큰 슬라이드 카드들이 동적으로 이곳에 렌더링됩니다 -->
+                        </div>
+                        <div id="slider-empty" class="slider-empty-msg hidden">
+                            <i data-lucide="smile"></i>
+                            <p>첫 번째 롤링페이퍼의 주인공이 되어보세요!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 3. 푸터 영역 -->
+        <footer class="app-footer">
+            <p>&copy; 2026 JVIBE School. All rights reserved. <a href="https://jvibeschool.shop" target="_blank">jvibeschool.shop</a></p>
+        </footer>
+    </div>
+
+    <!-- 4. 메시지 작성 모달 창 -->
+    <div id="modal-write" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2><i data-lucide="pencil"></i> 따뜻한 한마디 남기기</h2>
+                <button id="btn-close-modal" class="close-btn" aria-label="닫기">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <form id="form-message" class="modal-form" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="sender-input">보내는 이</label>
+                    <input type="text" id="sender-input" name="sender" maxlength="20" placeholder="이름 또는 닉네임을 적어주세요 (최대 20자)" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="content-input">전하고 싶은 말</label>
+                    <textarea id="content-input" name="content" maxlength="500" placeholder="따뜻하고 긍정적인 메시지를 적어주세요 (최대 500자)" required></textarea>
+                    <!-- 이모지 퀵 픽커 패널 -->
+                    <div class="emoji-picker-container">
+                        <span class="emoji-picker-label"><i data-lucide="smile"></i> 퀵 이모지:</span>
+                        <div id="emoji-picker" class="emoji-picker">
+                            <button type="button" class="emoji-btn" data-emoji="❤️">❤️</button>
+                            <button type="button" class="emoji-btn" data-emoji="✨">✨</button>
+                            <button type="button" class="emoji-btn" data-emoji="🎉">🎉</button>
+                            <button type="button" class="emoji-btn" data-emoji="🥳">🥳</button>
+                            <button type="button" class="emoji-btn" data-emoji="🍀">🍀</button>
+                            <button type="button" class="emoji-btn" data-emoji="🌸">🌸</button>
+                            <button type="button" class="emoji-btn" data-emoji="🎁">🎁</button>
+                            <button type="button" class="emoji-btn" data-emoji="⭐">⭐</button>
+                            <button type="button" class="emoji-btn" data-emoji="🧸">🧸</button>
+                            <button type="button" class="emoji-btn" data-emoji="🐱">🐱</button>
+                            <button type="button" class="emoji-btn" data-emoji="💌">💌</button>
+                            <button type="button" class="emoji-btn" data-emoji="💡">💡</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 디자인 옵션 그룹 -->
+                <div class="design-options">
+                    <!-- 색상 선택기 -->
+                    <div class="option-group">
+                        <span class="option-label">배경 색상</span>
+                        <div class="color-picker-wrapper">
+                            <label class="color-option active" style="background-color: #ffd8d8;">
+                                <input type="radio" name="paper_color" value="#ffd8d8" checked>
+                                <i data-lucide="check"></i>
+                            </label>
+                            <label class="color-option" style="background-color: #d8ffd8;">
+                                <input type="radio" name="paper_color" value="#d8ffd8">
+                                <i data-lucide="check"></i>
+                            </label>
+                            <label class="color-option" style="background-color: #d8f3ff;">
+                                <input type="radio" name="paper_color" value="#d8f3ff">
+                                <i data-lucide="check"></i>
+                            </label>
+                            <label class="color-option" style="background-color: #fcfcd8;">
+                                <input type="radio" name="paper_color" value="#fcfcd8">
+                                <i data-lucide="check"></i>
+                            </label>
+                            <label class="color-option" style="background-color: #ffe5d9;">
+                                <input type="radio" name="paper_color" value="#ffe5d9">
+                                <i data-lucide="check"></i>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 폰트 스타일 선택기 -->
+                    <div class="option-group">
+                        <span class="option-label">글자 스타일</span>
+                        <div class="font-picker-wrapper">
+                            <label class="font-option font-default active">
+                                <input type="radio" name="font_style" value="default" checked>
+                                기본고딕
+                            </label>
+                            <label class="font-option font-hand-yeonsung">
+                                <input type="radio" name="font_style" value="yeonsung">
+                                연성체
+                            </label>
+                            <label class="font-option font-hand-gaegu">
+                                <input type="radio" name="font_style" value="gaegu">
+                                개구체
+                            </label>
+                            <label class="font-option font-hand-gamja">
+                                <input type="radio" name="font_style" value="gamja">
+                                감자체
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 스티커 데코레이션 선택기 (아이콘은 루시드로 표현) -->
+                    <div class="option-group">
+                        <span class="option-label">데코 스티커</span>
+                        <div class="sticker-picker-wrapper">
+                            <label class="sticker-option active">
+                                <input type="radio" name="sticker_type" value="none" checked>
+                                <span class="sticker-preview no-sticker">없음</span>
+                            </label>
+                            <label class="sticker-option">
+                                <input type="radio" name="sticker_type" value="heart">
+                                <span class="sticker-preview"><i data-lucide="heart" style="color: #ff4a68; fill: #ff4a68; width: 18px; height: 18px;"></i></span>
+                            </label>
+                            <label class="sticker-option">
+                                <input type="radio" name="sticker_type" value="star">
+                                <span class="sticker-preview"><i data-lucide="star" style="color: #ffcc00; fill: #ffcc00; width: 18px; height: 18px;"></i></span>
+                            </label>
+                            <label class="sticker-option">
+                                <input type="radio" name="sticker_type" value="cake">
+                                <span class="sticker-preview"><i data-lucide="cake" style="color: #ff8dfd; fill: #ff8dfd; width: 18px; height: 18px;"></i></span>
+                            </label>
+                            <label class="sticker-option">
+                                <input type="radio" name="sticker_type" value="clover">
+                                <span class="sticker-preview"><i data-lucide="clover" style="color: #2bdc72; fill: #2bdc72; width: 18px; height: 18px;"></i></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 제출 버튼 -->
+                <button type="submit" id="btn-submit-message" class="submit-btn">
+                    <i data-lucide="send"></i> 메시지 붙이기
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. 스플래시 웰컴 모달 창 -->
+    <div id="modal-splash" class="modal-overlay">
+        <div class="modal-content glass-panel splash-modal-content">
+            <div class="splash-body">
+                <!-- 좌측 영역: 이미지 -->
+                <div class="splash-left">
+                    <div class="splash-img-container">
+                        <img src="voxel_cafe_animals.png" alt="JVIBE Rpaper Voxel Cafe" class="splash-img">
+                    </div>
+                </div>
+                <!-- 우측 영역: 정보 및 설명 -->
+                <div class="splash-right">
+                    <h2 class="splash-title">JVIBE 롤링페이퍼 ✨</h2>
+                    <p class="splash-desc">
+                        귀여운 동물 친구들이 머무는 아늑한 공간에서 소중한 사람에게 긍정적인 메시지를 남겨보세요!
+                    </p>
+                    
+                    <div class="splash-info-grid">
+                        <div class="info-item">
+                            <span class="info-label"><i data-lucide="app-window"></i> 앱이름</span>
+                            <span class="info-value">JVIBE R-Paper</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label"><i data-lucide="user"></i> 제작자</span>
+                            <span class="info-value">Jinho JUNG</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label"><i data-lucide="cpu"></i> 기술 스택</span>
+                            <span class="info-value">HTML5, Vanilla CSS, JS (ES6), PHP, MariaDB</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label"><i data-lucide="calendar"></i> 제작일</span>
+                            <span class="info-value">2026년 5월</span>
+                        </div>
+                    </div>
+                    
+                    <div class="splash-footer" style="justify-content: flex-end;">
+                        <button id="btn-close-splash" class="splash-close-btn">
+                            닫기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 스크립트 로드 -->
+    <script src="app.js?v=20260523_2240"></script>
+</body>
+</html>
